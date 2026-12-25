@@ -119,6 +119,7 @@ function check() {
 }
 $('#checks').addEventListener('change', check);
 
+/* inisialisasi tampilan awal */
 composeNib(); compose(); check(); show();
 
 /* pertahankan isian jika halaman dimuat ulang oleh versi baru */

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasa Kita — Jasa NPWP dan NIB Terima Beres</title>
+<meta name="claude:search" content="Website jasa pendaftaran NPWP dan NIB bernama Jasa Kita. Pengunjung melihat harga, syarat, langkah, tanya jawab, lalu memesan lewat WhatsApp. Tampilan biru dan kuning dengan animasi saat digulir.">
+<meta name="description" content="Jasa pembuatan NPWP dan NIB, terima beres. Biaya jasa Rp50.000, pesan lewat WhatsApp.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Lompat ke isi</a>
+<header class="top">
+  <a class="logo" href="#beranda" aria-label="Jasa Kita, ke beranda">JASA <br>K<i>I</i>TA</a>
+  <nav aria-label="Halaman">
+    <a href="#beranda">Beranda</a><a href="#harga">NPWP</a><a href="#nib">NIB</a><a href="#cara">Alur NPWP</a><a href="#tanya">Tanya</a>
+  </nav>
+  <div class="bar" id="bar"></div>
+</header>
+
+<main id="isi">
+<!-- HALAMAN: BERANDA -->
+<section class="page" id="p-beranda">
+  <div class="story" id="story">
+    <div class="stage">
+      <div class="head">
+        <h1><span class="h-a">Ribet urusan NPWP?</span><span class="h-b" aria-hidden="true">Tenang, ada solusinya.</span></h1>
+        <p>Jasa pendaftaran NPWP pribadi. Kirim data lewat WhatsApp, terima beres NPWP jadi.</p>
+        <div class="row"><a class="btn wa" data-wa>Pesan lewat WhatsApp</a><span class="tag">Biaya jasa <b>Rp50.000</b></span></div>
+      </div>
+      <div class="scene">
+        <img class="ph before" src="img/pusing.jpg" alt="Seorang pria memegang kepalanya, bingung di depan laptop">
+        <img class="ph after" src="img/lega.jpg" alt="Pria yang sama bersandar santai dan tersenyum">
+        <span class="think t1">Cara buatnya gimana sih?</span>
+        <span class="think t2">Takut salah isi data…</span>
+        <span class="think t3">Bingung syaratnya apa?</span>
+        <span class="think t4">Ribet banget prosesnya…</span>
+        <svg class="knot" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path id="knot"/></svg>
+      </div>
+      <div class="hint" aria-hidden="true">Gulir untuk mengurai</div>
+    </div>
+  </div>
+
+  <div class="blue kartu-sec">
+    <div class="wrap two">
+      <div>
+        <h2>Satu nomor untuk urusan pajak Anda</h2>
+        <p>Untuk penduduk Indonesia, NPWP pribadi sekarang memakai NIK 16 digit yang sudah diaktifkan di sistem DJP. Pendaftarannya lewat Coretax.</p>
+        <p>Di situ biasanya orang tersendat: isi formulir, titik alamat, dan verifikasi. Bagian itu kami yang urus.</p>
+        <a class="btn yellow" href="#cara">Lihat cara daftarnya</a>
+      </div>
+      <figure class="tilt" data-tilt>
+        <img src="img/kartu.jpg" alt="Tangan memegang kartu NPWP biru" loading="lazy">
+        <figcaption>Gambar ilustrasi kartu.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="wrap block">
+    <h2>Mau urus yang mana?</h2>
+    <div class="pilih">
+      <a href="#harga"><h3>NPWP pribadi</h3><p>Untuk kerja, bank, atau usaha. Biaya jasa Rp50.000.</p></a>
+      <a href="#nib" class="p-nib"><h3>NIB usaha</h3><p>Nomor Induk Berusaha untuk usaha Anda, terima beres.</p></a>
+    </div>
+  </div>
+
+  <div class="wrap block end">
+    <h2>Siapkan KTP, sisanya kami yang urus.</h2>
+    <a class="btn wa" data-wa>Pesan lewat WhatsApp</a>
+  </div>
+</section>
+
+<!-- HALAMAN: HARGA -->
+<section class="page" id="p-harga">
+  <div class="wrap block">
+    <h1>Harga satu layanan, jelas di depan</h1>
+    <div class="receipt">
+      <h2>Pendaftaran NPWP pribadi, terima beres</h2>
+      <p class="price"><s>Rp100.000</s><strong>Rp<span id="angka">50.000</span></strong></p>
+      <p class="hemat">Diskon 50%, Anda hemat Rp50.000</p>
+      <ul>
+        <li>Cek data sebelum didaftarkan</li>
+        <li>Formulir Coretax kami yang isi</li>
+        <li>Proses pendaftaran kami urus sampai terbit</li>
+        <li>Anda terima NPWP dan Surat Keterangan Terdaftar (SKT)</li>
+      </ul>
+      <p class="small">Penerbitan NPWP diputuskan oleh DJP. Waktunya mengikuti antrean sistem dan kelengkapan data.</p>
+    </div>
+  </div>
+  <div class="blue">
+    <div class="wrap block narrow">
+      <h2>Tulis pesanan Anda</h2>
+      <form id="order">
+        <label for="nama">Nama panggilan</label>
+        <input id="nama" autocomplete="given-name" placeholder="Misalnya Dina">
+        <label for="perlu">NPWP dipakai untuk</label>
+        <select id="perlu"><option>Melamar atau syarat kerja</option><option>Urusan bank atau kredit</option><option>Usaha sendiri</option><option>Keperluan lain</option></select>
+        <p class="preview" id="preview" aria-live="polite"></p>
+        <a class="btn wa" id="kirim" target="_blank" rel="noopener">Kirim lewat WhatsApp</a>
+        <p class="small">WhatsApp: 0851-2134-2871</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- HALAMAN: NIB -->
+<section class="page" id="p-nib">
+  <div class="wrap block">
+    <h1>NIB usaha Anda, terima beres</h1>
+    <p class="lead">Kirim data usaha lewat WhatsApp. Pendaftaran di sistem OSS kami yang kerjakan sampai NIB terbit.</p>
+    <a class="btn wa" data-wa="nib">Tanya harga NIB</a>
+  </div>
+  <div class="blue">
+    <div class="wrap bedah" id="bedah">
+      <figure>
+        <button type="button" id="zoom" aria-label="Perbesar contoh dokumen NIB">
+          <span class="kertas"><img src="img/nib-contoh.jpg" alt="Contoh dokumen NIB berstempel CONTOH dengan data fiktif"><span class="sorot" id="sorot"></span></span>
+        </button>
+        <figcaption>Contoh tampilan dengan data fiktif, bukan dokumen asli. Ketuk untuk memperbesar.</figcaption>
+      </figure>
+      <div class="ket">
+        <article data-y="19.3" data-h="4.6"><h2>Nomor Induk Berusaha</h2><p>13 digit identitas usaha Anda.</p></article>
+        <article data-y="30.2" data-h="10"><h2>Data pelaku usaha</h2><p>Nama, alamat, nomor HP, dan email. Pastikan sama dengan yang Anda pakai sehari-hari.</p></article>
+        <article data-y="39" data-h="5.6"><h2>Bidang dan skala usaha</h2><p>Kode KBLI menunjukkan jenis kegiatan. Kami bantu pilih yang sesuai usaha Anda.</p></article>
+        <article data-y="66" data-h="10.5"><h2>Tanda tangan elektronik</h2><p>Dokumen asli terbit dari OSS dengan kode QR.</p></article>
+      </div>
+    </div>
+  </div>
+  <div class="wrap block narrow">
+    <h2>Yang Anda siapkan</h2>
+    <ul class="siap">
+      <li>NIK sesuai KTP</li><li>Nomor HP dan email aktif</li><li>Nama, alamat, dan jenis usaha</li><li>Perkiraan modal usaha</li><li>NPWP, kalau sudah punya</li>
+    </ul>
+    <p class="small">Kalau OSS mengirim kode verifikasi, kami hubungi Anda saat itu juga.</p>
+  </div>
+  <div class="mist">
+    <div class="wrap block narrow">
+      <h2>Pesan NIB</h2>
+      <form id="order-nib">
+        <label for="n-nama">Nama panggilan</label>
+        <input id="n-nama" autocomplete="given-name" placeholder="Misalnya Dina">
+        <label for="n-usaha">Usaha Anda apa?</label>
+        <input id="n-usaha" placeholder="Misalnya warung makan">
+        <p class="preview" id="preview-nib" aria-live="polite"></p>
+        <a class="btn wa" id="kirim-nib" target="_blank" rel="noopener">Kirim lewat WhatsApp</a>
+        <p class="small">WhatsApp: 0851-2134-2871</p>
+      </form>
+    </div>
+  </div>
+</section>
+<dialog id="besar"><form method="dialog"><button class="btn yellow">Tutup</button></form><img src="img/nib-contoh.jpg" alt="Contoh dokumen NIB, data fiktif"></dialog>
+
+<!-- HALAMAN: CARA -->
+<section class="page" id="p-cara">
+  <div class="wrap block narrow">
+    <h1>Kirim data, terima NPWP jadi</h1>
+    <ol class="steps" id="steps">
+      <li><h2>Chat kami</h2><p>Sampaikan bahwa Anda ingin membuat NPWP dan untuk keperluan apa.</p></li>
+      <li><h2>Kirim data</h2><p>Foto KTP, swafoto, nomor HP, email, alamat domisili, dan pekerjaan.</p></li>
+      <li><h2>Kami daftarkan</h2><p>Formulir dan pendaftaran di Coretax kami yang kerjakan.</p></li>
+      <li><h2>Verifikasi singkat</h2><p>Kalau sistem meminta kode OTP atau foto ulang, kami hubungi Anda saat itu juga.</p></li>
+      <li><h2>NPWP jadi</h2><p>Anda terima NPWP dan SKT.</p></li>
+    </ol>
+  </div>
+  <div class="mist">
+    <div class="wrap block narrow">
+      <h2>Sudah siap? Centang yang Anda punya</h2>
+      <div class="checks" id="checks">
+        <label><input type="checkbox" id="c1">KTP dengan NIK yang aktif</label>
+        <label><input type="checkbox" id="c2">Nomor HP aktif</label>
+        <label><input type="checkbox" id="c3">Alamat email yang bisa dibuka</label>
+        <label><input type="checkbox" id="c4">HP berkamera untuk swafoto</label>
+        <label><input type="checkbox" id="c5">Alamat domisili dan info pekerjaan</label>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+      <a class="btn wa" data-wa>Pesan lewat WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- HALAMAN: TANYA -->
+<section class="page" id="p-tanya">
+  <div class="wrap block narrow">
+    <h1>Yang sering ditanyakan</h1>
+    <details><summary>Apakah Jasa Kita bagian dari kantor pajak?</summary><p>Bukan. Kami jasa pendaftaran swasta, tidak berafiliasi dengan Direktorat Jenderal Pajak.</p></details>
+    <details><summary>Berapa lama selesainya?</summary><p>Tergantung antrean sistem DJP dan kelengkapan data. Bisa hitungan jam, bisa beberapa hari kerja.</p></details>
+    <details><summary>Saya sudah punya NPWP lama, perlu daftar lagi?</summary><p>Tidak perlu membuat baru. Yang mungkin dibutuhkan adalah aktivasi akun Coretax. Tanyakan dulu sebelum memesan.</p></details>
+    <details><summary>Bagaimana dengan data saya?</summary><p>Data hanya dipakai untuk pendaftaran Anda dan dihapus setelah proses selesai. Kami tidak pernah meminta PIN atau kata sandi bank. Kode OTP hanya kami minta saat pendaftaran Anda sedang diproses.</p></details>
+    <p><a class="btn wa" data-wa>Tanya lewat WhatsApp</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="logo">JASA <br>K<i>I</i>TA</p>
+    <p>Jasa NPWP dan NIB, terima beres.</p>
+    <p>WhatsApp 0851-2134-2871</p>
+    <p class="small">Jasa Kita adalah layanan swasta, bukan situs resmi dan tidak berafiliasi dengan instansi pemerintah mana pun. Situs resmi: pajak.go.id dan oss.go.id.</p>
+  </div>
+</footer>
+<a class="btn wa dock" data-wa>Pesan NPWP, Rp50.000</a>
+<script src="app.js"></script>
+</body>
+</html>

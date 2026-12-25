@@ -13,7 +13,7 @@ function show() {
   dock.textContent = nib ? 'Pesan NIB' : 'Pesan NPWP, Rp50.000';
   dock.href = WA + encodeURIComponent(nib ? 'Halo, saya ingin pemesanan NIB' : 'Halo, saya ingin pemesanan npwp');
   window.scrollTo({ top: 0, behavior: 'instant' });
-  if (id === 'harga' && !still) count();
+  if (id === 'harga') count();
   onScroll();
 }
 addEventListener('hashchange', () => document.startViewTransition && !still ? document.startViewTransition(show) : show());
@@ -22,7 +22,7 @@ addEventListener('hashchange', () => document.startViewTransition && !still ? do
 function count() {
   const t0 = performance.now();
   (function f(t) {
-    const k = Math.min(1, Math.max(0, (t - t0 - 300) / 900));
+    const k = Math.min(1, Math.max(0, (t - t0 - 600) / 1600));
     $('#angka').textContent = (Math.round(100 - 50 * (1 - (1 - k) ** 3)) * 1000).toLocaleString('id-ID');
     if (k < 1) requestAnimationFrame(f);
   })(t0);
@@ -49,7 +49,15 @@ function onScroll() {
   const story = $('#story');
   if (story.offsetParent) {
     const r = story.getBoundingClientRect();
-    const p = still ? 0 : clamp(-(r.top - 80) / (r.height - innerHeight) * 1.2);
+    const top = $('.top').offsetHeight;
+    const g = clamp((top - r.top) / (r.height - $('.stage').offsetHeight));
+    const p = clamp(g / .45);               /* adegan 1: kusut jadi lurus */
+    const h = clamp((g - .52) / .16);       /* adegan 2: muncul harga */
+    const c = clamp((g - .66) / .24);       /* adegan 3: harga turun */
+    story.style.setProperty('--h', h.toFixed(3));
+    story.style.setProperty('--cut', clamp(c * 3).toFixed(3));
+    story.classList.toggle('sale', h > .5);
+    $('#angka-hero').textContent = (Math.round(100 - 50 * c) * 1000).toLocaleString('id-ID');
     story.style.setProperty('--p', p.toFixed(3));
     story.style.setProperty('--q', clamp((p - .4) / .3).toFixed(3));
     knot(p);

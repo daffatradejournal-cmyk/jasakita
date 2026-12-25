@@ -37,7 +37,16 @@ nav a[aria-current]{background:var(--blue);color:#fff}
 @keyframes in{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0)}}
 
 /* cerita: kusut jadi lurus, digerakkan oleh --p (0..1) */
-.story{height:300vh;--p:0;--q:0}
+.story{height:420vh;--p:0;--q:0;--h:0}
+.head{display:grid;align-items:center}
+.head>div{grid-area:1/1}
+.intro{opacity:calc(1 - var(--h)*2)}
+.deal{opacity:calc(var(--h)*2 - 1);transform:translateY(calc((1 - var(--h))*30px));visibility:hidden}
+.deal h2{color:var(--blue);margin-bottom:.4em}
+.deal .price s::after{transform:rotate(-6deg) scaleX(var(--cut,0));transition:none}
+.deal .row{margin-top:22px}
+.story.sale .deal{visibility:visible}
+.story.sale .intro{visibility:hidden}
 .stage{position:sticky;top:var(--top);height:calc(100vh - var(--top));height:calc(100svh - var(--top));min-height:560px;max-width:1140px;margin:auto;padding:24px 22px;display:grid;grid-template-columns:1fr 1.05fr;gap:30px;align-items:center;overflow:hidden}
 .head h1{display:grid;color:var(--blue)}
 .head h1 span{grid-area:1/1}
@@ -132,6 +141,22 @@ dialog{margin:auto;border:0;padding:12px;width:min(96vw,800px);max-height:92vh;b
 dialog::backdrop{background:#000c}
 dialog .yellow{margin:0 0 10px}
 
+@media(min-width:1000px){
+  .wrap{max-width:1200px}
+  .narrow{max-width:760px}
+  .top{padding:0 max(22px,calc((100% - 1236px)/2))}
+  nav a{font-size:1.05rem;padding:9px 16px}
+  .stage{max-width:1280px;gap:56px}
+  h1{font-size:clamp(3.4rem,min(6vw,11vh),5.8rem)}
+  .head p{font-size:1.15rem}
+  .head .price,.head .hemat{font-size:1.05rem}
+  .deal .price s{font-size:2rem}
+  .scene{max-width:min(100%,calc(100vh - var(--top) - 40px))}
+  .think{font-size:1rem}
+  #p-harga>.wrap:first-child{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding-top:40px;padding-bottom:56px}
+  #p-harga h1{font-size:clamp(3rem,5vw,4.4rem)}
+  #p-harga .receipt{margin:0;width:100%;padding-top:28px}
+}
 @media(max-width:760px){
   .pilih{grid-template-columns:1fr}
   .bedah{display:block}
@@ -147,7 +172,10 @@ dialog .yellow{margin:0 0 10px}
   .stage{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:8px;padding:18px 18px 76px}
   h1{font-size:2.5rem}
   .head p{margin:10px 0 12px}
-  .head .btn,.head .tag,.hint{display:none}
+  .intro .btn,.intro .tag,.deal .row,.hint{display:none}
+  .deal h2{font-size:1.7rem}
+  .deal .price s{font-size:1.2rem}
+  .deal .price strong{font-size:3.4rem}
   .scene{height:100%;aspect-ratio:auto;max-width:440px}
   .think{font-size:.78rem;padding:8px 12px}
   .two,.split{grid-template-columns:1fr}
@@ -156,5 +184,5 @@ dialog .yellow{margin:0 0 10px}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .story{height:auto}.stage{position:static}.hint{display:none}
+  .think,.deal{transform:none}
 }

@@ -51,13 +51,7 @@ function onScroll() {
     const r = story.getBoundingClientRect();
     const top = $('.top').offsetHeight;
     const g = clamp((top - r.top) / (r.height - $('.stage').offsetHeight));
-    const p = clamp(g / .45);               /* adegan 1: kusut jadi lurus */
-    const h = clamp((g - .52) / .16);       /* adegan 2: muncul harga */
-    const c = clamp((g - .66) / .24);       /* adegan 3: harga turun */
-    story.style.setProperty('--h', h.toFixed(3));
-    story.style.setProperty('--cut', clamp(c * 3).toFixed(3));
-    story.classList.toggle('sale', h > .5);
-    $('#angka-hero').textContent = (Math.round(100 - 50 * c) * 1000).toLocaleString('id-ID');
+    const p = clamp(g * 1.2);
     story.style.setProperty('--p', p.toFixed(3));
     story.style.setProperty('--q', clamp((p - .4) / .3).toFixed(3));
     knot(p);

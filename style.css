@@ -18,6 +18,7 @@ a{color:inherit}
 .block{padding-top:88px;padding-bottom:88px}
 .small{font-size:.85rem;opacity:.8;margin-top:1em}
 
+/* Header dan navigasi atas */
 .top{position:sticky;top:0;z-index:20;height:var(--top);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 22px;background:#fffffff2;border-bottom:1px solid var(--mist)}
 .logo{font-weight:900;font-stretch:90%;font-size:1.25rem;line-height:.95;text-align:center;text-decoration:none;color:var(--blue)}
 .logo i{font-style:normal;color:var(--yellow)}

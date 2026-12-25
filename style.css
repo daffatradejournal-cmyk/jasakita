@@ -87,8 +87,9 @@ input:not([type=checkbox]),select{font:inherit;color:var(--ink);padding:12px;bor
 
 .steps{list-style:none;position:relative;margin-top:56px;counter-reset:s}
 .steps::before,.steps::after{content:"";position:absolute;left:21px;top:0;bottom:0;width:4px;background:var(--mist)}
-.steps::after{background:var(--yellow);transform-origin:top;transform:scaleY(var(--s,0))}
-.steps li{counter-increment:s;position:relative;padding:0 0 64px 72px}
+.steps::after{background:var(--yellow);transform-origin:top;transform:scaleY(var(--s,0));transition:transform .7s ease}
+.steps li{counter-increment:s;position:relative;padding:0 0 64px 72px;opacity:0;transform:translateY(48px);transition:opacity .6s ease,transform .6s ease}
+.steps li.lit{opacity:1;transform:none}
 .steps li::before{content:counter(s);position:absolute;left:0;top:-6px;z-index:1;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:#fff;border:3px solid var(--mist);transition:.25s}
 .steps li.lit::before{background:var(--blue);border-color:var(--blue);color:#fff}
 .steps h2{font-size:1.8rem;margin-bottom:.3em}
@@ -171,4 +172,6 @@ dialog .yellow{margin:0 0 10px}
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .think{transform:none}
+  .steps li{transition:opacity .6s ease,transform .6s ease!important}
+  .steps::after{transition:transform .7s ease!important}
 }

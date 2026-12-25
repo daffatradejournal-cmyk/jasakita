@@ -14,9 +14,28 @@ function show() {
   dock.href = WA + encodeURIComponent(nib ? 'Halo, saya ingin pemesanan NIB' : 'Halo, saya ingin pemesanan npwp');
   window.scrollTo({ top: 0, behavior: 'instant' });
   if (id === 'harga') count();
+  playSteps(id === 'cara');
   onScroll();
 }
 addEventListener('hashchange', () => document.startViewTransition && !still ? document.startViewTransition(show) : show());
+
+/* alur: langkah timbul satu per satu, garis kuning ikut turun */
+let stepTimer;
+function playSteps(on) {
+  clearInterval(stepTimer);
+  const list = $('#steps'), items = $$('#steps li');
+  items.forEach(li => li.classList.remove('lit'));
+  list.style.setProperty('--s', 0);
+  if (!on) return;
+  let i = 0;
+  stepTimer = setInterval(() => {
+    const li = items[i];
+    if (list.getBoundingClientRect().top + li.offsetTop > innerHeight - 40) return; /* tunggu digulir */
+    li.classList.add('lit');
+    list.style.setProperty('--s', li.offsetTop / list.offsetHeight);
+    if (++i === items.length) clearInterval(stepTimer);
+  }, 650);
+}
 
 /* harga turun dari 100.000 ke 50.000 */
 function count() {
@@ -68,13 +87,6 @@ function onScroll() {
     items.forEach(el => el.classList.toggle('lit', el === now));
     $('#sorot').style.top = now.dataset.y + '%';
     $('#sorot').style.height = now.dataset.h + '%';
-  }
-  const steps = $('#steps');
-  if (steps.offsetParent) {
-    const r = steps.getBoundingClientRect(), line = innerHeight * .65;
-    const bottom = scrollY >= max - 4;
-    steps.style.setProperty('--s', still || bottom ? 1 : clamp((line - r.top) / r.height));
-    $$('#steps li').forEach(li => li.classList.toggle('lit', still || bottom || li.getBoundingClientRect().top < line));
   }
 }
 addEventListener('scroll', onScroll, { passive: true });
